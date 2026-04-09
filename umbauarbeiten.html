@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umbauarbeiten — Palma Gartenbau GmbH</title>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0d0d0b;--white:#fff;--cream:#f7f5f0;--green:#1b4428;--green-mid:#2d6b3a;--green-light:#4a8c52;--green-pale:#e4ede0;--gray-mid:#7a7a72;--gray-light:#d0cdc6;--border:1px solid #dddad3;--ff:'Mona Sans',sans-serif;--ff-serif:'Cormorant Garamond',serif}
+html{scroll-behavior:smooth}body{font-family:var(--ff);background:var(--white);color:var(--black);line-height:1.6}img{display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--black);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:56px}
+.nav-logo{font-family:var(--ff);font-weight:700;font-size:14px;color:var(--white);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav-logo-mark{width:28px;height:28px;background:var(--green-mid);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-logo-mark svg{width:16px;height:16px}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links>li>a,.nav-links>li>span{color:rgba(255,255,255,.65);text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:0 1.25rem;height:56px;display:flex;align-items:center;transition:color .2s;cursor:pointer}
+.nav-links>li>a:hover,.nav-links>li>span:hover,.nav-links>li>a.active{color:var(--white)}
+.dropdown{position:relative}.dropdown-menu{display:none;position:absolute;top:56px;left:0;background:var(--black);border:1px solid #252520;border-top:2px solid var(--green-mid);min-width:200px;padding:.5rem 0}
+.dropdown:hover .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:.6rem 1.25rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);text-decoration:none;transition:color .15s}
+.dropdown-menu a:hover{color:var(--white);background:rgba(255,255,255,.04)}
+.nav-cta{background:var(--green-mid);color:var(--white);border:none;padding:9px 20px;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;font-family:var(--ff)}
+.page-hero{margin-top:56px;position:relative;height:60vh;min-height:420px;overflow:hidden;display:flex;align-items:flex-end;padding:3.5rem 2.5rem}
+.page-hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1600&q=80') center/cover no-repeat;filter:brightness(.42) saturate(.8)}
+.page-hero-content{position:relative;z-index:1}
+.breadcrumb{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.breadcrumb a{color:rgba(255,255,255,.4);text-decoration:none}
+.page-hero h1{font-family:var(--ff);font-weight:800;font-size:clamp(2.8rem,6vw,5.5rem);color:var(--white);line-height:.95;letter-spacing:-.025em;margin-bottom:1rem}
+.page-hero p{font-size:13px;color:rgba(255,255,255,.6);max-width:420px;font-weight:300;line-height:1.7}
+.content-section{padding:5rem 2.5rem;border-bottom:var(--border)}
+.content-section.cream{background:var(--cream)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.section-label{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-mid);display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+.section-label::before{content:'//';opacity:.45}
+h2.content-h2{font-family:var(--ff);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.18;margin-bottom:1.25rem}
+p.body-text{font-size:13px;color:#55554f;line-height:1.85;margin-bottom:1rem}
+p.body-text strong{font-weight:600;color:var(--black)}
+.service-list{list-style:none;margin-top:1.5rem}
+.service-list li{display:flex;align-items:flex-start;gap:12px;padding:.85rem 0;border-bottom:var(--border);font-size:13px;color:#444440;line-height:1.6}
+.service-list li:last-child{border-bottom:none}
+.service-list li::before{content:'';width:6px;height:6px;background:var(--green-mid);border-radius:50%;margin-top:.45rem;flex-shrink:0}
+.content-img{width:100%;object-fit:cover;border-radius:2px;margin-bottom:8px}
+
+/* BEFORE/AFTER */
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.ba-card{position:relative}
+.ba-card img{width:100%;height:280px;object-fit:cover;border-radius:2px}
+.ba-label{position:absolute;top:12px;left:12px;background:rgba(13,13,11,.85);color:var(--white);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:1px}
+.ba-caption{font-size:11px;color:var(--gray-mid);margin-top:.5rem;line-height:1.6}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:var(--border);margin-top:3rem}
+.why-item{padding:2rem 1.5rem;border-right:var(--border)}
+.why-item:last-child{border-right:none}
+.why-num{font-family:var(--ff);font-weight:800;font-size:2rem;color:var(--green-pale);margin-bottom:.75rem}
+.why-item h4{font-family:var(--ff);font-size:13px;font-weight:700;margin-bottom:.5rem}
+.why-item p{font-size:11.5px;color:var(--gray-mid);line-height:1.7}
+
+.cta-strip{background:var(--green);padding:4rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+.cta-strip h3{font-family:var(--ff);font-weight:700;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--white);line-height:1.2;max-width:500px}
+.cta-strip h3 em{font-style:italic;font-family:var(--ff-serif);color:rgba(255,255,255,.5);font-weight:300}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--green);padding:14px 28px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;white-space:nowrap}
+footer{background:var(--black)}.footer-top{padding:3.5rem 2.5rem 0;border-top:1px solid #1e1e1a}
+.footer-copyright{font-family:var(--ff);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);color:var(--white);letter-spacing:-.025em;line-height:1;border-top:1px solid #1e1e1a;padding:1.5rem 0;margin-top:1.5rem}
+.footer-nav{display:flex;gap:2rem;list-style:none;flex-wrap:wrap}
+.footer-nav a{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);text-decoration:none}
+.footer-bottom{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;padding:2rem 2.5rem;border-top:1px solid #1a1a16;align-items:start}
+.footer-col-label{font-size:9px;color:rgba(255,255,255,.22);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.footer-col p{font-size:10.5px;color:rgba(255,255,255,.35);line-height:2.1}
+.footer-col-group{display:flex;gap:3.5rem}
+.footer-center{text-align:center}.footer-center-logo{font-family:var(--ff);font-weight:800;font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.2em;text-transform:uppercase}
+.footer-right{text-align:right}
+.footer-bar{padding:1rem 2.5rem;border-top:1px solid #181814;display:flex;justify-content:space-between}
+.footer-bar span,.footer-bar a{font-size:9px;color:rgba(255,255,255,.18);letter-spacing:.08em;text-decoration:none}
+@media(max-width:768px){.two-col,.before-after,.why-grid{grid-template-columns:1fr}.why-item{border-right:none;border-bottom:var(--border)}.nav-links{display:none}.footer-bottom{grid-template-columns:1fr}.footer-right{text-align:left}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark"><svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><path d="M8 14V6M4 10c0-2.2 1.8-4 4-4s4 1.8 4 4M2 14h12"/></svg></div>
+    Palma Gartenbau
+  </a>
+  <ul class="nav-links">
+    <li class="dropdown">
+      <span>Leistungen ▾</span>
+      <div class="dropdown-menu">
+        <a href="gartenbau.html">Gartenbau</a>
+        <a href="gartenpflege.html">Gartenpflege</a>
+        <a href="tiefbau.html">Tiefbau</a>
+        <a href="umbauarbeiten.html" class="active">Umbauarbeiten</a>
+      </div>
+    </li>
+    <li><a href="einblicke.html">Einblicke</a></li>
+    <li><a href="index.html#ueber-uns">Über uns</a></li>
+    <li><a href="index.html#kontakt">Kontakt</a></li>
+  </ul>
+  <button class="nav-cta">Beratung anfragen</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-img"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Startseite</a> / Umbauarbeiten</div>
+    <h1>UMBAU-<br>ARBEITEN</h1>
+    <p>Neues Leben für bestehende Aussenanlagen — Renovation, Umgestaltung und Erweiterung.</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="two-col">
+    <div>
+      <span class="section-label">Umgestaltung &amp; Renovation</span>
+      <h2 class="content-h2">Ihren Garten neu denken — mit Erfahrung und Fingerspitzengefühl</h2>
+      <p class="body-text">Manchmal braucht ein Garten keinen Neustart, sondern eine kluge Weiterentwicklung. <strong>Palma Gartenbau GmbH</strong> analysiert Ihren bestehenden Aussenraum und entwickelt Lösungen, die das Vorhandene respektieren und gezielt verbessern.</p>
+      <p class="body-text">Ob alte Terrasse renovieren, Hecke entfernen und neu gestalten oder Gartenhaus integrieren — wir planen und führen Umbauarbeiten jeder Art durch.</p>
+      <ul class="service-list">
+        <li>Terrassenrenovierung und -erweiterung</li>
+        <li>Umbau bestehender Wege und Einfahrten</li>
+        <li>Entfernung und Neupflanzung von Gehölzen</li>
+        <li>Erneuerung von Zäunen, Mauern und Sichtschutz</li>
+        <li>Integration von Pools, Teichen und Wasserflächen</li>
+        <li>Beleuchtungskonzepte und -installation</li>
+        <li>Gartenhaus-Integration und Unterbau</li>
+      </ul>
+    </div>
+    <div>
+      <img class="content-img" style="height:480px" src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=80" alt="Terrassenumbau">
+    </div>
+  </div>
+</section>
+
+<section class="content-section cream">
+  <span class="section-label">Vorher — Nachher</span>
+  <h2 class="content-h2">Was aus einem Garten werden kann</h2>
+  <p class="body-text">Jedes Umbau-Projekt beginnt mit einer genauen Analyse des Bestehenden. Hier sehen Sie Beispiele aus unserer Praxis — wie wir vernachlässigte oder veraltete Anlagen in neue, nutzbare Aussenräume verwandeln. (Platzhalterbilder — Ihre eigenen Fotos werden hier eingesetzt.)</p>
+  <div class="before-after">
+    <div class="ba-card">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Vorher">
+      <div class="ba-label">Vorher</div>
+      <p class="ba-caption">Alter Rasen mit veralteter Pflasterung und ungenutzter Fläche.</p>
+    </div>
+    <div class="ba-card">
+      <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=800&q=80" alt="Nachher">
+      <div class="ba-label" style="background:var(--green)">Nachher</div>
+      <p class="ba-caption">Neu gestalteter Garten mit Natursteinteile, Staudenbepflanzung und Sitzbereich.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <span class="section-label">Warum Palma</span>
+  <h2 class="content-h2">Unsere Stärken bei Umbauarbeiten</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <h4>Bestandsanalyse</h4>
+      <p>Wir schauen genau hin, was erhaltenswert ist — und was gehen muss. Kein unnötiger Abriss, kein sinnloser Aufwand.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <h4>Ganzheitliche Planung</h4>
+      <p>Vom einzelnen Wegbelag bis zum kompletten Gartenkonzept — wir planen alles aus einem Guss, damit das Ergebnis stimmig wird.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <h4>Saubere Ausführung</h4>
+      <p>Umbauarbeiten sind oft aufwendiger als Neubauten. Wir arbeiten sauber, schonend und mit Rücksicht auf Haus und Nachbarn.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h3>Ihr Garten braucht eine Auffrischung? <em>Wir machen das.</em></h3>
+  <a href="index.html#kontakt" class="cta-btn">→ Beratung anfragen</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <ul class="footer-nav"><li><a href="index.html">Startseite</a></li><li><a href="gartenbau.html">Gartenbau</a></li><li><a href="gartenpflege.html">Gartenpflege</a></li><li><a href="tiefbau.html">Tiefbau</a></li><li><a href="umbauarbeiten.html">Umbauarbeiten</a></li><li><a href="einblicke.html">Einblicke</a></li></ul>
+    <div class="footer-copyright">PALMA GARTENBAU</div>
+  </div>
+  <div class="footer-bottom">
+    <div><div class="footer-col-group"><div class="footer-col"><div class="footer-col-label">Kontakt</div><p>+41 00 000 00 00</p><p>info@palmagartenbau.ch</p></div><div class="footer-col"><div class="footer-col-label">Adresse</div><p>Schindellegistrasse 80</p><p>8832 Wollerau</p></div></div></div>
+    <div class="footer-center"><div class="footer-center-logo">Palma<br>Gartenbau<br>GmbH</div></div>
+    <div class="footer-right footer-col"><div class="footer-col-label">Leistungen</div><p>Gartenbau</p><p>Gartenpflege</p><p>Tiefbau</p><p>Umbauarbeiten</p></div>
+  </div>
+  <div class="footer-bar"><span>© 2024 Palma Gartenbau GmbH</span><a href="#">Datenschutz</a></div>
+</footer>
+</body>
+</html>

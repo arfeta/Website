@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palma Gartenbau GmbH — Wollerau</title>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #0d0d0b;
+  --white: #ffffff;
+  --cream: #f7f5f0;
+  --green: #1b4428;
+  --green-mid: #2d6b3a;
+  --green-light: #4a8c52;
+  --green-pale: #e4ede0;
+  --gray-mid: #7a7a72;
+  --gray-light: #d0cdc6;
+  --border: 1px solid #dddad3;
+  --border-dark: 1px solid #252520;
+  --ff: 'Mona Sans', sans-serif;
+  --ff-serif: 'Cormorant Garamond', serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff); background: var(--white); color: var(--black); line-height: 1.6; }
+img { display: block; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 56px;
+}
+.nav-logo {
+  font-family: var(--ff); font-weight: 700; font-size: 14px;
+  color: var(--white); letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none; display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-mark {
+  width: 28px; height: 28px; background: var(--green-mid); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.nav-logo-mark svg { width: 16px; height: 16px; }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links li { position: relative; }
+.nav-links > li > a, .nav-links > li > span {
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0 1.25rem; height: 56px; display: flex; align-items: center;
+  transition: color .2s; cursor: pointer; gap: 4px;
+}
+.nav-links > li > a:hover, .nav-links > li > span:hover { color: var(--white); }
+.nav-links > li > a.active { color: var(--white); }
+.dropdown { position: relative; }
+.dropdown-menu {
+  display: none; position: absolute; top: 56px; left: 0;
+  background: var(--black); border: var(--border-dark); border-top: 2px solid var(--green-mid);
+  min-width: 200px; padding: 0.5rem 0;
+}
+.dropdown:hover .dropdown-menu { display: block; }
+.dropdown-menu a {
+  display: block; padding: 0.6rem 1.25rem;
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); text-decoration: none; transition: color .15s, background .15s;
+}
+.dropdown-menu a:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+.nav-cta {
+  background: var(--green-mid); color: var(--white); border: none;
+  padding: 9px 20px; border-radius: 2px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  font-family: var(--ff); transition: background .2s;
+}
+.nav-cta:hover { background: var(--green-light); }
+
+/* ─── HERO ─── */
+.hero {
+  height: 100vh; min-height: 620px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 2.5rem 4rem;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1800&q=85') center/cover no-repeat;
+  filter: brightness(0.5) saturate(0.85);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--green-light); }
+.hero-title {
+  font-family: var(--ff); font-weight: 800;
+  font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+  color: var(--white); line-height: 0.93; letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+.hero-title em { font-style: normal; color: var(--green-light); }
+.hero-sub {
+  font-size: 13px; color: rgba(255,255,255,0.6); max-width: 380px;
+  line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300;
+}
+.hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.hero-stats { display: flex; gap: 3rem; }
+.hero-stat-num {
+  font-family: var(--ff); font-weight: 800; font-size: 1.5rem;
+  color: var(--white); line-height: 1;
+}
+.hero-stat-label {
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-top: 4px;
+}
+.hero-explore {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-explore svg { width: 14px; height: 14px; }
+
+/* ─── SECTION UTILITY ─── */
+.section-label {
+  font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gray-mid); display: flex; align-items: center; gap: 10px;
+}
+.section-label::before { content: '//'; opacity: .45; font-weight: 300; }
+.section-meta { font-size: 10px; color: var(--gray-mid); text-align: right; line-height: 2; }
+
+/* ─── INTRO ─── */
+.intro { padding: 5.5rem 2.5rem; border-bottom: var(--border); background: var(--cream); }
+.intro-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3.5rem; }
+.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.intro-left h2 {
+  font-family: var(--ff); font-weight: 700;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.18; margin-bottom: 1.25rem;
+}
+.intro-left p { font-size: 13px; color: #555550; line-height: 1.8; margin-bottom: 1rem; }
+.intro-left p strong { font-weight: 600; color: var(--black); }
+.intro-img { width: 100%; height: 300px; object-fit: cover; border-radius: 2px; margin-top: 1.5rem; }
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: var(--border); background: var(--white); }
+.service-card {
+  padding: 1.5rem; border-right: var(--border); border-bottom: var(--border); position: relative;
+  text-decoration: none; color: inherit; transition: background .2s;
+}
+.service-card:hover { background: var(--green-pale); }
+.service-card:nth-child(even) { border-right: none; }
+.service-card:nth-child(3), .service-card:nth-child(4) { border-bottom: none; }
+.service-card.dark { background: var(--green); color: var(--white); }
+.service-card.dark:hover { background: var(--green-mid); }
+.service-icon { width: 32px; height: 32px; margin-bottom: 1rem; stroke: var(--green-mid); fill: none; stroke-width: 1.4; }
+.service-card.dark .service-icon { stroke: rgba(255,255,255,0.7); }
+.service-card h4 { font-family: var(--ff); font-size: 13px; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.01em; }
+.service-card p { font-size: 11px; color: var(--gray-mid); line-height: 1.65; }
+.service-card.dark p { color: rgba(255,255,255,0.55); }
+.service-link {
+  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--green-mid); display: flex; align-items: center; gap: 5px; margin-top: 1.25rem;
+}
+.service-card.dark .service-link { color: rgba(255,255,255,0.5); }
+.service-link::after { content: '→'; }
+
+/* ─── ZAHLEN / STATS ─── */
+.stats { background: var(--black); padding: 5.5rem 2.5rem; }
+.stats-top { display: flex; justify-content: space-between; margin-bottom: 3.5rem; }
+.stats .section-label { color: rgba(255,255,255,0.3); }
+.stats .section-meta { color: rgba(255,255,255,0.25); }
+.stats h2 {
+  font-family: var(--ff); font-weight: 700;
+  font-size: clamp(1.8rem, 3.5vw, 3rem); color: var(--white);
+  line-height: 1.18; max-width: 500px; margin-bottom: 3rem;
+}
+.stats h2 em { font-style: italic; font-family: var(--ff-serif); color: rgba(255,255,255,0.45); font-weight: 300; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #252520; }
+.stat-item { padding: 2rem 0 0; border-right: 1px solid #252520; padding-right: 2rem; margin-right: 2rem; }
+.stat-item:last-child { border-right: none; margin-right: 0; }
+.stat-num { font-family: var(--ff); font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); color: var(--white); line-height: 1; }
+.stat-num em { font-style: normal; color: var(--green-light); }
+.stat-label { font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.5rem; }
+
+/* ─── LEISTUNGEN SLIDER ─── */
+.leistungen-section { position: relative; height: 520px; overflow: hidden; }
+.leistungen-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+  filter: brightness(0.55) saturate(0.8);
+  transition: background .5s;
+}
+.leistungen-card {
+  position: absolute; bottom: 2.5rem; left: 2.5rem;
+  background: rgba(13,13,11,0.9); border: 1px solid rgba(255,255,255,0.08);
+  padding: 1.75rem 2rem; width: 360px; color: var(--white);
+}
+.leistungen-card-label { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-light); margin-bottom: 0.75rem; }
+.leistungen-card h3 { font-family: var(--ff); font-size: 18px; font-weight: 700; margin-bottom: 0.6rem; }
+.leistungen-card p { font-size: 11.5px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+.leistungen-card a {
+  display: inline-block; margin-top: 1.25rem; font-size: 9.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--green-light); text-decoration: none;
+}
+.leistungen-card a::after { content: ' →'; }
+.leistungen-nav { position: absolute; bottom: 2.5rem; right: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.l-btn {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); cursor: pointer; background: none; border: 1px solid rgba(255,255,255,0.15);
+  padding: 8px 16px; font-family: var(--ff); transition: border-color .2s, color .2s;
+}
+.l-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.4); }
+.l-counter { font-size: 11px; color: rgba(255,255,255,0.3); font-variant-numeric: tabular-nums; }
+
+/* ─── PROJEKTE ─── */
+.projects { padding: 5.5rem 2.5rem; }
+.projects-heading {
+  font-family: var(--ff); font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  font-weight: 800; letter-spacing: -0.025em; margin-bottom: 3.5rem;
+  border-bottom: var(--border); padding-bottom: 2.5rem;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.projects-heading span { font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--gray-mid); text-transform: uppercase; }
+.project-featured { border-bottom: var(--border); padding-bottom: 2.5rem; margin-bottom: 0; }
+.project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+.project-title { font-family: var(--ff); font-size: 15px; font-weight: 700; }
+.project-meta { display: flex; align-items: center; gap: 1.25rem; font-size: 10px; color: var(--gray-mid); letter-spacing: 0.06em; flex-wrap: wrap; }
+.tag { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 11px; border: 1px solid var(--gray-light); border-radius: 20px; color: #666; }
+.tag.green { border-color: var(--green-mid); color: var(--green-mid); }
+.project-images { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.25rem; }
+.project-images img { width: 100%; height: 185px; object-fit: cover; border-radius: 2px; }
+.project-desc { font-size: 11.5px; color: var(--gray-mid); line-height: 1.75; max-width: 620px; margin-bottom: 1rem; }
+.learn-more {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; color: var(--black); display: flex; align-items: center; gap: 6px; float: right;
+}
+.learn-more::after { content: '→'; }
+.project-list-item { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: var(--border); flex-wrap: wrap; gap: 0.5rem; }
+.project-list-title { font-family: var(--ff); font-size: 14px; font-weight: 600; }
+.project-list-right { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+
+/* ─── EINBLICKE TEASER ─── */
+.einblicke-teaser { background: var(--cream); padding: 5.5rem 2.5rem; border-top: var(--border); }
+.einblicke-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+.einblicke-top h2 { font-family: var(--ff); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; }
+.einblicke-top a {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; color: var(--green-mid); white-space: nowrap;
+}
+.einblicke-top a::after { content: ' →'; }
+.einblicke-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.einblicke-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; }
+.einblicke-img.tall { aspect-ratio: 2/3; }
+
+/* ─── KONTAKT CTA ─── */
+.cta-section {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 480px;
+}
+.cta-left {
+  background: var(--green); padding: 5rem 3rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.cta-left h2 {
+  font-family: var(--ff); font-weight: 800;
+  font-size: clamp(2.2rem, 4vw, 3.5rem); color: var(--white);
+  letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 1.5rem;
+}
+.cta-left p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 320px; margin-bottom: 2rem; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--white); color: var(--green); padding: 14px 28px;
+  text-decoration: none; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px;
+  transition: background .2s; width: fit-content;
+}
+.cta-btn:hover { background: var(--green-pale); }
+.cta-right {
+  background: url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=900&q=80') center/cover no-repeat;
+  min-height: 400px;
+}
+
+/* ─── FOOTER ─── */
+footer { background: var(--black); }
+.footer-top { padding: 4rem 2.5rem 0; border-top: 1px solid #1e1e1a; }
+.footer-copyright {
+  font-family: var(--ff); font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  color: var(--white); letter-spacing: -0.025em; line-height: 1;
+  border-top: 1px solid #1e1e1a; padding: 1.5rem 0; margin-top: 1.5rem;
+}
+.footer-nav { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+.footer-nav a { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); text-decoration: none; transition: color .15s; }
+.footer-nav a:hover { color: rgba(255,255,255,0.7); }
+.footer-bottom {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem;
+  padding: 2rem 2.5rem; border-top: 1px solid #1a1a16; align-items: start; margin-top: 0;
+}
+.footer-col-label { font-size: 9px; color: rgba(255,255,255,0.22); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.footer-col p { font-size: 10.5px; color: rgba(255,255,255,0.35); line-height: 2.1; }
+.footer-col-group { display: flex; gap: 3.5rem; }
+.footer-center { text-align: center; }
+.footer-center-logo { font-family: var(--ff); font-weight: 800; font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.2em; text-transform: uppercase; }
+.footer-right { text-align: right; }
+.footer-bar {
+  padding: 1rem 2.5rem; border-top: 1px solid #181814;
+  display: flex; justify-content: space-between;
+}
+.footer-bar span, .footer-bar a {
+  font-size: 9px; color: rgba(255,255,255,0.18); letter-spacing: 0.08em; text-decoration: none;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .intro-grid, .stats-grid { grid-template-columns: 1fr 1fr; }
+  .einblicke-grid { grid-template-columns: repeat(2, 1fr); }
+  .cta-section { grid-template-columns: 1fr; }
+  .cta-right { display: none; }
+  .footer-bottom { grid-template-columns: 1fr; }
+  .footer-right { text-align: left; }
+}
+@media (max-width: 640px) {
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .intro-grid, .service-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .project-images { grid-template-columns: 1fr 1fr; }
+  .einblicke-grid { grid-template-columns: 1fr 1fr; }
+  .footer-col-group { flex-direction: column; gap: 1.5rem; }
+  .footer-copyright { font-size: 1.8rem; }
+  .projects-heading { font-size: 2.2rem; flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round">
+        <path d="M8 14V6M4 10c0-2.2 1.8-4 4-4s4 1.8 4 4M2 14h12"/>
+      </svg>
+    </div>
+    Palma Gartenbau
+  </a>
+  <ul class="nav-links">
+    <li class="dropdown">
+      <span>Leistungen ▾</span>
+      <div class="dropdown-menu">
+        <a href="gartenbau.html">Gartenbau</a>
+        <a href="gartenpflege.html">Gartenpflege</a>
+        <a href="tiefbau.html">Tiefbau</a>
+        <a href="umbauarbeiten.html">Umbauarbeiten</a>
+      </div>
+    </li>
+    <li><a href="einblicke.html">Einblicke</a></li>
+    <li><a href="#ueber-uns">Über uns</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})">Beratung anfragen</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Wollerau · Kanton Schwyz · Seit 2009</p>
+    <h1 class="hero-title">IHR GARTEN —<br><em>UNSERE</em><br>LEIDENSCHAFT</h1>
+    <p class="hero-sub">Wir gestalten, pflegen und bauen Aussenräume, die begeistern — mit über 40 Jahren handwerklicher Erfahrung im Herzen der Schweiz.</p>
+    <div class="hero-bottom">
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">40<span style="color:var(--green-light);font-size:1rem">+</span></div>
+          <div class="hero-stat-label">Jahre Erfahrung</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">10<span style="color:var(--green-light);font-size:1rem">+</span></div>
+          <div class="hero-stat-label">Mitarbeitende</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">2009</div>
+          <div class="hero-stat-label">Gründungsjahr</div>
+        </div>
+      </div>
+      <a href="#intro" class="hero-explore">
+        Mehr erfahren
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M7 2v10M3 8l4 4 4-4"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="intro" id="ueber-uns">
+  <div class="intro-top">
+    <span class="section-label">Über uns</span>
+    <div class="section-meta">
+      <p>palmagartenbau.ch</p>
+      <p>Wollerau, Schweiz</p>
+    </div>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-left">
+      <h2>Naturnahe Gartengestaltung — handwerklich, nachhaltig, dauerhaft.</h2>
+      <p>Die <strong>Palma Gartenbau GmbH</strong> ist Ihr kompetenter Partner für Gartengestaltung, Gartenpflege, Tiefbau und Umbauarbeiten in der Region Zürich und Schwyz. Mit unserem erfahrenen Team aus über 10 Fachleuten realisieren wir Projekte jeder Grösse — vom Privatgarten bis zur Aussenanlage für Firmen und Gemeinden.</p>
+      <p>Unser Betrieb an der Schindellegistrasse 80 in Wollerau vereint jahrzehntelange Handwerkstradition mit modernem Wissen und echter Leidenschaft für das Grüne.</p>
+      <img class="intro-img"
+        src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80"
+        alt="Gepflegter Garten – Palma Gartenbau">
+    </div>
+    <div class="service-grid">
+      <a href="gartenbau.html" class="service-card">
+        <svg class="service-icon" viewBox="0 0 32 32">
+          <path d="M16 28V16M10 22l6 6 6-6M6 12c0-6 4-10 10-10s10 4 10 10"/>
+          <path d="M10 16c0-3 2.7-6 6-6s6 3 6 6"/>
+        </svg>
+        <h4>Gartenbau</h4>
+        <p>Gartenplanung und Neugestaltung, von der Idee bis zur fertigen Anlage.</p>
+        <span class="service-link">Mehr erfahren</span>
+      </a>
+      <a href="gartenpflege.html" class="service-card">
+        <svg class="service-icon" viewBox="0 0 32 32">
+          <path d="M8 28l3-8M24 28l-3-8M10 20c2-2 5-4 6-8 1 4 4 6 6 8H10z"/>
+          <circle cx="16" cy="8" r="4"/>
+        </svg>
+        <h4>Gartenpflege</h4>
+        <p>Professionelle Pflege und Unterhalt Ihrer Gartenanlage das ganze Jahr über.</p>
+        <span class="service-link">Mehr erfahren</span>
+      </a>
+      <a href="tiefbau.html" class="service-card">
+        <svg class="service-icon" viewBox="0 0 32 32">
+          <rect x="4" y="20" width="24" height="4" rx="1"/>
+          <path d="M8 20V12M16 20V8M24 20V14"/>
+          <path d="M4 28h24"/>
+        </svg>
+        <h4>Tiefbau</h4>
+        <p>Erdarbeiten, Drainage, Wege und Stützmauern — fachgerecht ausgeführt.</p>
+        <span class="service-link">Mehr erfahren</span>
+      </a>
+      <a href="umbauarbeiten.html" class="service-card dark">
+        <svg class="service-icon" viewBox="0 0 32 32" stroke="rgba(255,255,255,0.7)">
+          <path d="M6 26l4-4 8-2 8-8-4-4-8 8-2 8-6 4z"/>
+          <path d="M18 8l6 6M14 12l6 6"/>
+        </svg>
+        <h4>Umbauarbeiten</h4>
+        <p>Renovierung und Neugestaltung bestehender Aussenanlagen und Gärten.</p>
+        <span class="service-link">Mehr erfahren</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-top">
+    <span class="section-label" style="color:rgba(255,255,255,0.25)">Unsere Zahlen</span>
+    <div class="section-meta" style="color:rgba(255,255,255,0.2)"><p>palmagartenbau.ch</p><p>2024</p></div>
+  </div>
+  <h2>Nachhaltig, zuverlässig und <em>seit über 15 Jahren</em> in Ihrer Region tätig.</h2>
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">40<em>+</em></div>
+      <div class="stat-label">Jahre Erfahrung</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10<em>+</em></div>
+      <div class="stat-label">Mitarbeitende</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15<em>+</em></div>
+      <div class="stat-label">Jahre in Wollerau</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Leistungsbereiche</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN SLIDER -->
+<section class="leistungen-section">
+  <div class="leistungen-bg" id="l-bg"></div>
+  <div class="leistungen-card">
+    <div class="leistungen-card-label" id="l-label">Gartenbau</div>
+    <h3 id="l-title">Gartengestaltung vom Fachmann</h3>
+    <p id="l-desc">Wir planen und bauen Ihren Traumgarten — von der Terrasse über Pergolen bis hin zu grossen Gartenanlagen für private und gewerbliche Kunden.</p>
+    <a id="l-link" href="gartenbau.html">Zu Gartenbau</a>
+  </div>
+  <div class="leistungen-nav">
+    <button class="l-btn" id="l-prev">← Zurück</button>
+    <span class="l-counter" id="l-count">1 / 4</span>
+    <button class="l-btn" id="l-next">Weiter →</button>
+  </div>
+</section>
+
+<!-- PROJEKTE -->
+<section class="projects">
+  <h2 class="projects-heading">
+    UNSERE PROJEKTE
+    <span>Auswahl</span>
+  </h2>
+
+  <div class="project-featured">
+    <div class="project-header">
+      <span class="project-title">Privatgarten Wollerau — Neubau</span>
+      <div class="project-meta">
+        <span>Wollerau, SZ</span>
+        <span>2023</span>
+        <div style="display:flex;gap:6px">
+          <span class="tag green">Gartenbau</span>
+          <span class="tag">Naturstein</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-images">
+      <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&q=80" alt="Gartenanlage">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Bepflanzung">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Heckenpflege">
+    </div>
+    <p class="project-desc">Vollständige Neugestaltung eines 800 m² Privatgartens in Wollerau. Terrasse aus Sichtbeton und Naturstein, bepflanzte Böschung mit einheimischen Sträuchern sowie formale Heckenlinie zur Einfriedung.</p>
+    <a href="einblicke.html" class="learn-more">Mehr Projekte</a>
+    <div style="clear:both"></div>
+  </div>
+
+  <div class="project-list-item">
+    <span class="project-list-title">Firmenaussenanlage Freienbach</span>
+    <div class="project-list-right">
+      <span style="font-size:10px;color:var(--gray-mid)">Freienbach, SZ &nbsp;·&nbsp; 2023</span>
+      <div style="display:flex;gap:6px">
+        <span class="tag green">Gartenpflege</span>
+        <span class="tag">Tiefbau</span>
+      </div>
+    </div>
+  </div>
+  <div class="project-list-item">
+    <span class="project-list-title">Terrassenumbau Pfäffikon</span>
+    <div class="project-list-right">
+      <span style="font-size:10px;color:var(--gray-mid)">Pfäffikon, SZ &nbsp;·&nbsp; 2022</span>
+      <div style="display:flex;gap:6px">
+        <span class="tag green">Umbauarbeiten</span>
+        <span class="tag">Naturstein</span>
+      </div>
+    </div>
+  </div>
+  <div class="project-list-item">
+    <span class="project-list-title">Drainage & Wege, Lachen</span>
+    <div class="project-list-right">
+      <span style="font-size:10px;color:var(--gray-mid)">Lachen, SZ &nbsp;·&nbsp; 2022</span>
+      <div style="display:flex;gap:6px">
+        <span class="tag">Tiefbau</span>
+        <span class="tag">Drainage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EINBLICKE TEASER -->
+<section class="einblicke-teaser">
+  <div class="einblicke-top">
+    <div>
+      <span class="section-label" style="margin-bottom:.6rem;display:flex">Einblicke</span>
+      <h2>Bilder aus<br>unserer Arbeit.</h2>
+    </div>
+    <a href="einblicke.html">Alle Einblicke ansehen</a>
+  </div>
+  <div class="einblicke-grid">
+    <img class="einblicke-img" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&q=80" alt="Garten">
+    <img class="einblicke-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Heckenschnitt">
+    <img class="einblicke-img" src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=500&q=80" alt="Terrasse">
+    <img class="einblicke-img" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=500&q=80" alt="Naturblumen">
+  </div>
+</section>
+
+<!-- CTA / KONTAKT -->
+<section class="cta-section" id="kontakt">
+  <div class="cta-left">
+    <h2>JETZT<br>BERATUNG<br>ANFRAGEN</h2>
+    <p>Wir kommen zu Ihnen vor Ort und besprechen Ihr Projekt kostenlos und unverbindlich. Einfach anrufen oder schreiben.</p>
+    <a href="tel:+41000000000" class="cta-btn">→ Jetzt anrufen</a>
+    <div style="margin-top:2rem">
+      <p style="font-size:11px;color:rgba(255,255,255,0.4);line-height:2">
+        Palma Gartenbau GmbH<br>
+        Schindellegistrasse 80<br>
+        8832 Wollerau
+      </p>
+    </div>
+  </div>
+  <div class="cta-right"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <ul class="footer-nav">
+      <li><a href="index.html">Startseite</a></li>
+      <li><a href="gartenbau.html">Gartenbau</a></li>
+      <li><a href="gartenpflege.html">Gartenpflege</a></li>
+      <li><a href="tiefbau.html">Tiefbau</a></li>
+      <li><a href="umbauarbeiten.html">Umbauarbeiten</a></li>
+      <li><a href="einblicke.html">Einblicke</a></li>
+    </ul>
+    <div class="footer-copyright">PALMA GARTENBAU</div>
+  </div>
+  <div class="footer-bottom">
+    <div>
+      <div class="footer-col-group">
+        <div class="footer-col">
+          <div class="footer-col-label">Kontakt</div>
+          <p>+41 00 000 00 00</p>
+          <p>info@palmagartenbau.ch</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-label">Adresse</div>
+          <p>Schindellegistrasse 80</p>
+          <p>8832 Wollerau</p>
+          <p>Kanton Schwyz</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-center">
+      <div class="footer-center-logo">Palma<br>Gartenbau<br>GmbH</div>
+    </div>
+    <div class="footer-right footer-col">
+      <div class="footer-col-label">Leistungen</div>
+      <p>Gartenbau</p>
+      <p>Gartenpflege</p>
+      <p>Tiefbau</p>
+      <p>Umbauarbeiten</p>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>© 2024 Palma Gartenbau GmbH · Alle Rechte vorbehalten</span>
+    <a href="#">Datenschutz</a>
+  </div>
+</footer>
+
+<script>
+const slides = [
+  { label:'Gartenbau', title:'Gartengestaltung vom Fachmann', desc:'Wir planen und bauen Ihren Traumgarten — von der Terrasse über Pergolen bis hin zu grossen Gartenanlagen für private und gewerbliche Kunden.', link:'gartenbau.html', linkText:'Zu Gartenbau', bg:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&q=80' },
+  { label:'Gartenpflege', title:'Rundum gepflegt — das ganze Jahr', desc:'Heckenschnitt, Rasenpflege, Baumschnitt und saisonale Bepflanzung: Wir sorgen dafür, dass Ihr Garten immer in bestem Zustand ist.', link:'gartenpflege.html', linkText:'Zu Gartenpflege', bg:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80' },
+  { label:'Tiefbau', title:'Solide Grundlagen für Ihren Aussenraum', desc:'Drainagen, Wege, Stützmauern und Erdarbeiten — wir legen das Fundament für langlebige Gartenanlagen.', link:'tiefbau.html', linkText:'Zu Tiefbau', bg:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80' },
+  { label:'Umbauarbeiten', title:'Neues Leben für bestehende Gärten', desc:'Ob Terrassenrenovierung, Umgestaltung oder Erweiterung — wir hauchen Ihrem Aussenraum neues Leben ein.', link:'umbauarbeiten.html', linkText:'Zu Umbauarbeiten', bg:'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1600&q=80' },
+];
+let cur = 0;
+function updateSlide() {
+  const s = slides[cur];
+  document.getElementById('l-bg').style.background = `url('${s.bg}') center/cover no-repeat`;
+  document.getElementById('l-bg').style.filter = 'brightness(0.55) saturate(0.8)';
+  document.getElementById('l-label').textContent = s.label;
+  document.getElementById('l-title').textContent = s.title;
+  document.getElementById('l-desc').textContent = s.desc;
+  const lnk = document.getElementById('l-link');
+  lnk.href = s.link; lnk.textContent = s.linkText;
+  document.getElementById('l-count').textContent = `${cur+1} / ${slides.length}`;
+}
+document.getElementById('l-prev').addEventListener('click', () => { cur = (cur-1+slides.length)%slides.length; updateSlide(); });
+document.getElementById('l-next').addEventListener('click', () => { cur = (cur+1)%slides.length; updateSlide(); });
+document.querySelector('a[href="#intro"]')?.addEventListener('click', e => { e.preventDefault(); document.getElementById('intro').scrollIntoView({behavior:'smooth'}); });
+</script>
+</body>
+</html>
